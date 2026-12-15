@@ -1,47 +1,108 @@
 <div align="center">
 
-# ⚡ GrindForge: 6-Month Hypertrophy & B2 English CLI
+# 💥 GRINDFORGE
 
-**Train your body. Upgrade your English. Zero wasted rest time.**
+### Качай тело. Качай английский. Между подходами.
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)
-![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success?style=for-the-badge)
-![Architecture](https://img.shields.io/badge/Architecture-OOP%20%2B%20JSON-orange?style=for-the-badge)
-![Level](https://img.shields.io/badge/English%20Target-B2%20Upper--Intermediate-blueviolet?style=for-the-badge)
+**Пока другие листают ленту в паузах между сетами — ты растёшь в два раза быстрее.**
+
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/Dependencies-0-success?style=for-the-badge)
+![English](https://img.shields.io/badge/English-B2-blueviolet?style=for-the-badge)
+![Plan](https://img.shields.io/badge/Plan-6_months-orange?style=for-the-badge)
+![Interface](https://img.shields.io/badge/Interface-CLI-black?style=for-the-badge&logo=gnubash&logoColor=white)
 
 </div>
 
 ---
 
-## 🎯 What is GrindForge?
+## 🔥 Идея
 
-**GrindForge** is a lightweight, zero-dependency Python CLI engine built for disciplined self-improvement. Instead of scrolling mindlessly between workout sets, GrindForge turns every rest interval into an active **B2 English grammar & vocabulary drill**, while dynamically calculating a **6-month hypertrophy and nutrition blueprint** tailored to your body metrics.
+Обычно в паузе между подходами люди просто листают телефон, а тренируются без чёткой цели на полгода.
 
----
+**GrindForge** превращает каждую паузу в мини-урок английского и даёт чёткий план роста формы на 6 месяцев. Одно приложение, ноль лишних библиотек, всё в терминале.
 
-## 🚀 Key Features
-
-| Module | What It Does |
-| :--- | :--- |
-| **🏋️ Body & 6-Month Planner** | Calculates BMR/TDEE, daily calorie surplus, macro split (Protein / Fats / Carbs), target 6-month weight gain, and weekly training split based on height, weight, and training frequency. |
-| **⏱ Active Rest Engine** | Logs workout sets and reps, then launches a recovery countdown paired with an instant English challenge. |
-| **📘 B2 Grammar & Vocab Trainer** | Covers core-to-advanced topics (*Present Simple/Continuous, Present Perfect, Conditionals, Passive Voice, Modals of Deduction, Negative Inversion, Wish/If only*) plus curated B2 vocabulary cards. |
-| **🧠 Spaced Error Loop** | Tracks weak grammar IDs in `profile_data.json` and prioritizes missed rules until mastered. |
-| **💾 Local JSON Persistence** | Automatically saves user metrics, workout logs, learned vocabulary, and accuracy stats with zero external database setup. |
+| 🏋️ Тело | 🧠 Голова |
+|---|---|
+| Калории, БЖУ, профицит под набор массы | Грамматика уровня B2 |
+| Сплит под твои дни (Full Body / Upper-Lower / PPL) | Карточки слов B2 с примерами |
+| Запись подходов и повторений | Задание по английскому в каждой паузе |
+| Таймер отдыха | Повтор ошибок, пока не запомнишь |
 
 ---
 
-## 🏗 Architecture
+## ⚡ Возможности
 
-The codebase follows clean Object-Oriented Programming (OOP) principles using only Python's standard library (`json`, `os`, `random`, `time`, `datetime`):
+### 🏗️ BodyPlanner: план на 6 месяцев
+Вводишь рост, вес и количество тренировок в неделю (от 3 до 6), получаешь:
 
-- **`BodyPlanner`** — Stateless calculation engine for 6-month transformation phases, macro targets, and split selection (*Full Body*, *Upper/Lower*, or *PPL*).
-- **`B2Curriculum`** — Structured bank of multi-level grammar questions and B2 lexical items with rule explanations and adaptive question selection.
-- **`GrindForgeApp`** — Main CLI controller managing state persistence, workout logging, active rest timers, and progress analytics.
+- базовый и дневной расход калорий
+- профицит под набор массы
+- норму белков, жиров и углеводов
+- ориентир набора веса за полгода
+- недельный сплит: **Full Body**, **Upper/Lower** или **PPL**
+
+### ⏱️ GrindForgeApp: активный отдых
+- записывает подходы и повторения
+- запускает обратный отсчёт таймера отдыха
+- выдаёт задание по английскому **до** следующего подхода
+
+### 📚 B2Curriculum: грамматика и лексика
+Тренирует темы, которые реально отличают B1 от B2:
+
+- Present Simple / Continuous
+- Present Perfect vs Past Simple
+- Conditionals
+- Passive Voice
+- Modals of Deduction
+- Negative Inversion
+- Wish / If only
+
+А ещё карточки слов уровня B2 с примерами.
+
+### 🔁 Работа над ошибками
+Ошибся в задании? Его ID сохраняется в `profile_data.json`, и программа **чаще подкидывает его**, пока не закрепишь.
 
 ---
 
-## 🖥 Terminal Preview
+## 🧩 Архитектура
+
+```mermaid
+flowchart LR
+    subgraph CLI["GrindForgeApp (управление консолью)"]
+        M1["Запись подходов и таймер отдыха"]
+        M2["План формы на 6 месяцев"]
+        M3["Грамматика и слова B2"]
+        M4["Дашборд прогресса"]
+    end
+
+    subgraph Engines["Ядро расчётов и обучения"]
+        BP["BodyPlanner<br/>(Калории / БЖУ / Сплит)"]
+        BC["B2Curriculum<br/>(Грамматика + Слова B2 + Работа над ошибками)"]
+    end
+
+    DB[("profile_data.json<br/>(локальное сохранение)")]
+
+    M1 --> BP
+    M1 --> BC
+    M2 --> BP
+    M3 --> BC
+    CLI <--> DB
+```
+
+---
+
+## 📈 Дорожная карта на 6 месяцев
+
+| Этап | Срок | 🏋️ Фокус по телу | 🧠 Фокус по английскому |
+|---|---|---|---|
+| **01 · Фундамент** | Месяцы 1–2 | Техника, рост повторений, привычка держать профицит | Базовые времена, сравнение времён, частые глаголы B2 |
+| **02 · Нагрузка** | Месяцы 3–4 | Рост объёма, контроль темпа и пауз, стабильность по дням | Условные предложения, пассивный залог, модальные глаголы |
+| **03 · Шлифовка** | Месяцы 5–6 | Закрепление массы и силовых показателей | Инверсия, конструкции с wish, точная лексика B2 |
+
+---
+
+## 🖥️ Как это выглядит
 
 ```text
 === GRINDFORGE B2 & HYPERTROPHY ENGINE ===
@@ -51,7 +112,11 @@ The codebase follows clean Object-Oriented Programming (OOP) principles using on
 4. Отдельный тренажер грамматики и слов B2
 5. Показать статистику
 6. Выход
+```
 
+**Грамматика в паузе:**
+
+```text
 📘 [GRAMMAR | B2+ (Advanced) — Negative Inversion]
 Not only ___ (improve) his stamina, but he also mastered complex grammar.
   1) he improved
@@ -59,3 +124,73 @@ Not only ___ (improve) his stamina, but he also mastered complex grammar.
   3) he did improve
 Ответ (1/2/3): 2
 ✅ Верно! После 'Not only' в начале предложения используется обратный порядок слов.
+```
+
+**Карточка слова:**
+
+```text
+📗 [B2 VOCABULARY CARD]
+Слово:    resilient (adj) — выносливый, быстро восстанавливающийся, жизнестойкий
+Пример:   "A resilient mindset helps when progress slows down."
+```
+
+---
+
+## 🚀 Быстрый старт
+
+```bash
+git clone https://github.com/Jakxongir/grindforge-b2.git
+cd grindforge-b2
+python main.py
+```
+
+Дальше всё просто:
+
+| Пункт меню | Что делает |
+|:---:|---|
+| **2** | Укажи рост (см), вес (кг) и число тренировок в неделю (3–6) |
+| **1** | Посмотри расчёт на 6 месяцев, КБЖУ и сплит |
+| **3** | Во время тренировки запиши подход и пройди блок английского в паузе |
+| **4** | Отдельный тренажёр грамматики и слов B2 |
+| **5** | Статистика и прогресс |
+
+> Нужен только Python. Никаких `pip install`.
+
+---
+
+## 📂 Структура проекта
+
+```text
+grindforge-b2/
+├── main.py              # Основной код на ООП (без сторонних библиотек)
+├── profile_data.json    # Создаётся сам: профиль, подходы и прогресс B2
+├── .gitignore           # Исключает кэш и локальные файлы данных
+└── README.md            # Описание проекта, схема и инструкция
+```
+
+---
+
+## 🛠️ Стек
+
+- **Python** на чистом ООП
+- **JSON** для локального хранения прогресса
+- **0 зависимостей**: клонировал и запустил
+
+---
+
+## 🗺️ Планы
+
+- [ ] Больше вопросов по каждой теме грамматики
+- [ ] Расширенная база слов B2
+- [ ] История тренировок и графики прогресса
+- [ ] Экспорт статистики
+
+---
+
+<div align="center">
+
+**Сделано на чистом Python — [Jakxongir](https://github.com/Jakxongir)**
+
+⭐ Если проект зашёл, поставь звезду. Это тоже подход.
+
+</div>
