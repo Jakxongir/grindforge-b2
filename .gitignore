@@ -1,1 +1,6 @@
-
+__pycache__/
+*.pyc
+profile_data.json
+profile_data.broken.json
+*.tmp
+.DS_Store
